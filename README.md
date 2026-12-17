@@ -2,7 +2,7 @@
 
 **Back to Debug Dev Kit** · Ferramentas do canal para quem desenvolve software com agentes de IA.
 
-[02 · Agent Manager](#instalação-no-seu-projeto) · [03 · Requirement Check](#requirement-check)
+[02 · Agent Manager](#instalação-no-seu-projeto) · [03 · Requirement Check](#requirement-check) · [05 · Spec Interview](#spec-interview)
 
 ## Episódio 02 · Como eu gerencio uma equipe de desenvolvedores que não existem
 
@@ -124,3 +124,45 @@ A segunda via tem que mostrar o valor pago na compra original.
 Agora confira se o teste cobre os dois valores. O carrinho novo deve mostrar R$ 7 e a segunda via de ontem deve continuar em R$ 5.
 
 Depois, escolha uma tarefa do seu projeto. Antes de chamar a skill, anote o que você testaria. Cole o requisito original e compare os dois testes. O que cada um consegue revelar?
+
+## Spec Interview
+
+**Episódio 05 · Por que eu faço a IA me entrevistar antes de escrever código?**
+
+A [Spec Interview](skills/spec-interview/SKILL.md) faz uma pergunta por vez sobre o que você quer construir. Cada resposta orienta a próxima pergunta. No fim, você recebe uma especificação curta com o que muda, o que fica de fora e como testar a entrega. A entrevista termina antes da implementação.
+
+### Como instalar a Spec Interview
+
+Na raiz do projeto, rode o comando da sua ferramenta. A skill funciona sozinha.
+
+**Claude Code** · Chame com `/spec-interview`.
+
+```sh
+mkdir -p .claude/skills/spec-interview &&
+  curl -fsSL https://raw.githubusercontent.com/GilbertoAbrao/back-to-debug/main/skills/spec-interview/SKILL.md -o .claude/skills/spec-interview/SKILL.md
+```
+
+**Codex** · Chame com `$spec-interview`.
+
+```sh
+mkdir -p .agents/skills/spec-interview &&
+  curl -fsSL https://raw.githubusercontent.com/GilbertoAbrao/back-to-debug/main/skills/spec-interview/SKILL.md -o .agents/skills/spec-interview/SKILL.md
+```
+
+### Experimente com a oficina do vídeo
+
+Abra uma conversa nova, chame a skill e cole só o pedido inicial.
+
+```text
+Organizo uma oficina todo sábado. O sistema já conta os inscritos e me deixa corrigir e aprovar a quantidade de marmitas. Quero que toda sexta às 11h ele gere o pedido em PDF e mande automaticamente pro restaurante. Tenho medo de esquecer.
+```
+
+Responda uma pergunta por vez. A ordem pode variar. Para reproduzir o caso do vídeo, use estas informações conforme a conversa avançar.
+
+- Às 11h termina o prazo do restaurante. O que você costuma esquecer é a aprovação.
+- Se o pedido de sábado ainda estiver pendente na sexta às 10h, você quer um único aviso no aplicativo.
+- Você já baixa e envia o PDF manualmente e quer continuar assim. Com 30 inscritos e 28 marmitas aprovadas, o PDF deve mostrar 28.
+
+Confira a especificação antes de confirmar. O que acontece se você aprovar às 9h50? O envio automático que você pediu no início ainda faz sentido?
+
+No seu projeto, comece com uma tarefa que você ia delegar hoje. Compare o pedido inicial com a especificação. Qual pergunta mudou o que você vai construir?
